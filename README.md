@@ -4,6 +4,7 @@ Week-by-week baby development journal. Installable, works offline, saves everyth
 
 ## Tabs
 - **Today** — leap weather, this week's headline, what's coming up, a dated list of firsts, today's log at a glance, and one-tap help numbers
+- **Insights** — import a Baby Tracker CSV export (the zip, read on the phone, nothing uploaded; only the baby whose name matches the profile is imported) and see how things are tracking: milk per day vs. typical ranges, feeds a day, longest night stretch, sleep vs. typical hours, weight gain per week and percentile trend, length/head percentiles, diapers, nursing, temperatures — with 8-week charts. Flags things worth mentioning at a checkup. Re-importing a newer export only adds new entries; imported data can be removed in one tap
 - **Log** — one-tap feeds (breast L/R with minutes, bottle ml, solids), diapers (wet/dirty/both) and a sleep timer; log past events by time; today's totals, "last feed … ago", and a 7-day summary for checkups
 - **Journal** — 52 weeks of point-form notes: body, senses, mind, feelings, tips; vision simulator + focus distance; 24h sleep map; feeding amounts; diaper norms; growth marker; milestone checklist (dated when ticked); red flags; notes for the week
 - **Leaps** — mental-leaps framework: 52-week storm/sunshine forecast, current status, 7 expandable leap cards (counts from due date)
@@ -33,10 +34,11 @@ Header → sliders icon → **Colour theme**: Night sky, Aurora, Sunrise, Ocean 
 The app source lives in `src/`:
 - `src/app.js` — the app itself (readable, edit this)
 - `src/care.js` — the Log and Guides tabs and the Today help cards
+- `src/insights.js` — Baby Tracker import and the Insights tab
 - `src/vendor.js` — prebuilt React runtime (don't edit)
 - `src/shell.html` — the page around the script
 
-After editing, run `python3 build.py` to regenerate `index.html`, then bump the cache name in `sw.js` (e.g. `firstyear-v11` → `firstyear-v12`). The page is fetched network-first, so installed phones pick up the new version the next time they open the app online.
+After editing, run `python3 build.py` to regenerate `index.html`, then bump the cache name in `sw.js` (e.g. `firstyear-v12` → `firstyear-v13`). The page is fetched network-first, so installed phones pick up the new version the next time they open the app online.
 
 ## Sources
 CDC "Learn the Signs. Act Early." (2022) · Canadian Paediatric Society (Caring for Kids) · Health Canada · Canadian Red Cross · Parachute Canada · AAP HealthyChildren.org · WHO Child Growth Standards · NHS Start for Life · Zero to Three · Ontario immunization schedule · Rourke Baby Record. General information, not medical advice.

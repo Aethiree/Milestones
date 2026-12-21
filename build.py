@@ -10,7 +10,7 @@ root = Path(__file__).parent
 src = root / "src"
 vendor = (src / "vendor.js").read_text(encoding="utf-8")
 app = (src / "app.js").read_text(encoding="utf-8")
-care = (src / "care.js").read_text(encoding="utf-8")
+care = (src / "care.js").read_text(encoding="utf-8") + "\n" + (src / "insights.js").read_text(encoding="utf-8")
 MARK = "// @extensions (src/care.js is inserted here by build.py)"
 if app.count(MARK) != 1:
     raise SystemExit("app.js must contain the @extensions marker exactly once")
