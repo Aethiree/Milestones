@@ -12,7 +12,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="First Year">
-<style>html,body{margin:0;padding:0;background:#F4F7FB}</style>
+<!-- The app has its own colour themes: ask browsers not to auto-darken (recolour) it. -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>:root{color-scheme:only light}html,body{margin:0;padding:0;background:#F4F7FB}</style>
 </head>
 <body>
 <div id="root"></div>
