@@ -4608,7 +4608,8 @@ function Yc() {
     [N, j] = (0, U.useState)(null),
     [we, Wt] = (0, U.useState)([]),
     [$e, Ce] = (0, U.useState)({}),
-    [He, Et] = (0, U.useState)({});
+    [He, Et] = (0, U.useState)({}),
+    [care, setCare] = (0, U.useState)({});
   (0, U.useEffect)(() => {
     T === "weekly" && h(d);
   }, [T]);
@@ -4663,7 +4664,8 @@ function Yc() {
         (await w("babytracker:log", M),
           await w("babytracker:growth", Wt),
           await w("babytracker:vax", Ce),
-          await w("babytracker:notes", Et));
+          await w("babytracker:notes", Et),
+          await w("babytracker:care", setCare));
         try {
           let x = await window.storage.get("babytracker:sleep");
           x && x.value && j(x.value);
@@ -4715,7 +4717,10 @@ function Yc() {
       let H = { ...He, [w]: x };
       (Et(H), E("babytracker:notes", H));
     },
-    wg = () => ({ v: 5, profile: a, due: Ie, checks: f, log: z, growth: we, vax: $e, notes: He }),
+    onCare = (w) => {
+      (setCare(w), E("babytracker:care", w));
+    },
+    wg = () => ({ v: 6, profile: a, due: Ie, checks: f, log: z, growth: we, vax: $e, notes: He, care: care }),
     Sg = (w) => {
       if (
         (w.profile && Ka(w.profile),
@@ -4739,6 +4744,15 @@ function Yc() {
       if (w.notes) {
         let x = { ...He, ...w.notes };
         (Et(x), E("babytracker:notes", x));
+      }
+      if (w.care && typeof w.care == "object") {
+        let x = { ...care, ...w.care },
+          q = new Set((care.foods || []).map((y) => y.id));
+        ((x.allergens = { ...(care.allergens || {}), ...(w.care.allergens || {}) }),
+          (x.safety = { ...(care.safety || {}), ...(w.care.safety || {}) }),
+          (x.contacts = { ...(care.contacts || {}), ...(w.care.contacts || {}) }),
+          (x.foods = [...(care.foods || []), ...(Array.isArray(w.care.foods) ? w.care.foods : []).filter((y) => !q.has(y.id))]),
+          onCare(x));
       }
     },
     xg = async (w) => {
@@ -5259,11 +5273,13 @@ function Yc() {
         },
         children: [
           ["today", "Today", "#FFC56E"],
+          ["log", "Log", "#7FD8F0"],
           ["weekly", "Journal", "#8FB8FF"],
           ["leaps", "Leaps", "#C7A8FF"],
           ["regressions", "Regressions", "#FF9FBC"],
           ["growth", "Growth", "#7FE0BE"],
           ["health", "Health", "#FFB38A"],
+          ["guides", "Guides", "#FFE27A"],
         ].map(([w, x, cl]) =>
           (0, o.jsxs)(
             "button",
@@ -5957,10 +5973,24 @@ function Yc() {
           vax: $e,
           setView: _,
         }),
+      T === "today" && (0, o.jsx)(CxTodayExtras, { log: z, sleepStart: N, now: e, setView: _ }),
+      T === "log" &&
+        (0, o.jsx)(CxLog, {
+          log: z,
+          onAdd: C,
+          onDelete: re,
+          sleepStart: N,
+          onSleepStart: ni,
+          onSleepStop: pg,
+          now: e,
+          birth: u,
+        }),
+      T === "guides" && (0, o.jsx)(CxGuides, { birth: u, now: e, care: care, onCare: onCare }),
       T === "growth" && (0, o.jsx)(J0, { profile: a, birth: u, growth: we, onAdd: yg, onDelete: bg, now: e }),
       T === "health" && (0, o.jsx)($0, { birth: u, vax: $e, onToggle: vg, notes: He, onNote: Gc, now: e }),
     ],
   });
 }
+// @extensions (src/care.js is inserted here by build.py)
 var gg = Jt(Va());
 (0, mg.createRoot)(document.getElementById("root")).render((0, gg.jsx)(Yc, {}));
