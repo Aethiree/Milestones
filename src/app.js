@@ -4720,6 +4720,35 @@ function Yc() {
     onCare = (w) => {
       (setCare(w), E("babytracker:care", w));
     },
+    // Merge a Baby Tracker import (see src/insights.js); ids make repeat imports skip duplicates.
+    onImport = (r, baby) => {
+      let ids = new Set(z.map((x) => x.id)),
+        nl = [...z, ...r.log.filter((x) => !ids.has(x.id))],
+        gids = new Set(we.map((x) => x.id)),
+        ng = [...we, ...r.growth.filter((x) => !gids.has(x.id))],
+        have = new Set((care.foods || []).map((x) => x.name.toLowerCase())),
+        prev = care.imported;
+      (M(nl),
+        E("babytracker:log", nl),
+        Wt(ng),
+        E("babytracker:growth", ng),
+        onCare({
+          ...care,
+          foods: [...(care.foods || []), ...r.foods.filter((x) => !have.has(x.name.toLowerCase()))],
+          imported: {
+            at: new Date().toISOString(),
+            baby: baby,
+            from: (prev && prev.from < r.span[0].toISOString() ? prev.from : r.span[0].toISOString()),
+            to: r.span[1].toISOString(),
+          },
+        }));
+    },
+    onClearImport = () => {
+      let nl = z.filter((x) => x.src !== "bt"),
+        ng = we.filter((x) => x.src !== "bt"),
+        nc = { ...care, foods: (care.foods || []).filter((x) => !String(x.id).startsWith("bt:")) };
+      (delete nc.imported, M(nl), E("babytracker:log", nl), Wt(ng), E("babytracker:growth", ng), onCare(nc));
+    },
     wg = () => ({ v: 6, profile: a, due: Ie, checks: f, log: z, growth: we, vax: $e, notes: He, care: care }),
     Sg = (w) => {
       if (
@@ -5273,6 +5302,7 @@ function Yc() {
         },
         children: [
           ["today", "Today", "#FFC56E"],
+          ["insights", "Insights", "#B5F09A"],
           ["log", "Log", "#7FD8F0"],
           ["weekly", "Journal", "#8FB8FF"],
           ["leaps", "Leaps", "#C7A8FF"],
@@ -5972,6 +6002,18 @@ function Yc() {
           now: e,
           vax: $e,
           setView: _,
+        }),
+      T === "today" && (0, o.jsx)(CxTrackingCard, { log: z, growth: we, profile: a, birth: u, now: e, setView: _ }),
+      T === "insights" &&
+        (0, o.jsx)(CxInsights, {
+          log: z,
+          growth: we,
+          profile: a,
+          birth: u,
+          now: e,
+          care: care,
+          onImport: onImport,
+          onClearImport: onClearImport,
         }),
       T === "today" && (0, o.jsx)(CxTodayExtras, { log: z, sleepStart: N, now: e, setView: _ }),
       T === "log" &&

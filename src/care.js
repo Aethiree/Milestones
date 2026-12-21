@@ -71,6 +71,9 @@ function cxDescribe(e) {
     return k + (e.ml ? " \xB7 " + e.ml + " ml" : "") + (e.mins ? " \xB7 " + e.mins + " min" : "") + (e.note ? " \xB7 " + e.note : "");
   }
   if (e.type === "diaper") return "Diaper \xB7 " + (e.sub === "both" ? "wet + dirty" : e.sub);
+  if (e.type === "temp") return "Temperature \xB7 " + e.value + "\u00B0C";
+  if (e.type === "med") return "Medicine \xB7 " + e.name + (e.amount ? " \xB7 " + e.amount : "");
+  if (e.type === "activity") return e.name + (e.mins ? " \xB7 " + e.mins + " min" : "");
   if (e.type === "sleep") return "Sleep \xB7 " + cxDur(e.mins) + (e.start ? " from " + cxTime(new Date(e.start)) : "");
   return e.type;
 }
