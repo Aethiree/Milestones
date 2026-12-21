@@ -1,4 +1,4 @@
-const CACHE = "firstyear-v9";
+const CACHE = "firstyear-v10";
 const FONTS = "firstyear-fonts-v1";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png"];
 
