@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Year — Baby Journal</title>
+<meta name="theme-color" content="#1B2A4A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="First Year">
+<style>html,body{margin:0;padding:0;background:#F4F7FB}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// Persistence shim: same API the app expects, backed by this device's localStorage
+window.storage = {
+  async get(k){ var v = localStorage.getItem("bm:"+k); if(v===null) throw new Error("key not found"); return {key:k, value:v}; },
+  async set(k,v){ localStorage.setItem("bm:"+k, v); return {key:k, value:v}; },
+  async delete(k){ localStorage.removeItem("bm:"+k); return {key:k, deleted:true}; },
+  async list(p){ var keys=[]; for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i); if(key.indexOf("bm:")===0){var s=key.slice(3); if(!p||s.indexOf(p)===0) keys.push(s);}} return {keys:keys}; }
+};
+</script>
+<script>
+/*@BUNDLE@*/</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function (e) { console.log("SW registration skipped:", e.message); });
+  });
+}
+</script>
+</body>
+</html>
